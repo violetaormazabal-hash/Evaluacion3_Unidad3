@@ -1,0 +1,14 @@
+/COM,ANSYS RELEASE 2026 R1           BUILD 26.1      UP20260202       21:43:46
+
+ *** WARNING ***                         ELAPSED TIME =       0.000   TIME= 00:00:00
+ The geometry is not available.  Issue the RESUME command to restore the 
+ database.  The NUMVAR command is ignored.                               
+
+ *** WARNING ***                         ELAPSED TIME =       0.000   TIME= 00:00:00
+ Altering the abort level key is not recommended.                        
+
+ *** ERROR ***                           ELAPSED TIME =       0.000   TIME= 00:00:00
+ The capability SOLUTION was either not ordered with this Ansys          
+ installation or the appropriate product was not selected for this       
+ session.                                                                
+  Contact your Ansys support person for more information.                

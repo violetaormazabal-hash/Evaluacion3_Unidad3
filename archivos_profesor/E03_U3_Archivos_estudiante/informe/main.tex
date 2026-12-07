@@ -4,209 +4,103 @@
 \usepackage[a4paper,margin=2.4cm]{geometry}
 \usepackage{amsmath,booktabs,graphicx,siunitx,url}
 
-
-\title{Análisis estructural de una viga bicapa
-mediante APDL y PyMAPDL}
-
-\author{Violeta Ormazábal Leiva\\
-Florencia Vargas Garrido}\\
-
-
+\title{Análisis estructural de una viga bicapa\\mediante APDL y PyMAPDL}
+\author{Violeta Ormazábal Leiva\\Florencia Vargas Garrido}
 \date{}
+\clubpenalty=10000
+\widowpenalty=10000
 
 \begin{document}
 \maketitle
 
 \section{Problema y objetivo}
-
-El presente informe tiene como objetivo analizar el
-comportamiento estructural de una viga simplemente
-apoyada, compuesta por una capa inferior de madera
-y una capa superior de hormigón, sometida a una
-carga uniformemente distribuida.
-
-Para esto se plantea un modelo bidimensional
-mediante APDL y PyMAPDL, considerando tres
-discretizaciones de malla. Se busca evaluar la
-influencia del refinamiento de la malla, la carga
-aplicada y el módulo de elasticidad del hormigón
-sobre los desplazamientos y las tensiones de la viga.
-
-Además, se utiliza la teoría de Euler-Bernoulli
-como referencia analítica independiente para
-comparar los resultados numéricos.
+El presente informe tiene como objetivo analizar el comportamiento estructural de una viga simplemente apoyada, compuesta por una capa inferior de madera y una superior de hormigón, sometida a una carga uniformemente distribuida. Se plantea un modelo bidimensional mediante APDL y PyMAPDL, considerando tres discretizaciones de malla, para evaluar la influencia de su refinamiento, de la carga aplicada y del módulo elástico del hormigón sobre desplazamientos y tensiones. Se utiliza la teoría de Euler--Bernoulli como referencia analítica independiente.
 
 \section{Datos, supuestos y método}
-
-La viga presenta una longitud de 5000 mm,
-un ancho constante de 200 mm y una altura
-total de 400 mm. Las propiedades de los materiales
-se presentan en el Cuadro \ref{tab:materiales}.
-
+La viga presenta una longitud de 5000 mm, un ancho constante de 200 mm y una altura total de 400 mm. Las propiedades de los materiales se presentan en el Cuadro~\ref{tab:materiales}.
 \begin{table}[htbp]
 \centering
-\caption{Propiedades de los materiales.}
-\label{tab:materiales}
-\begin{tabular}{lrrr}
-\toprule
-Material & $h$ [mm] & $E$ [MPa] & $\nu$ \\
-\midrule
-Madera   & 300 & 10000 & 0.30 \\
-Hormigón & 100 & 30000 & 0.20 \\
-\bottomrule
+\caption{Propiedades de los materiales.}\label{tab:materiales}
+\begin{tabular}{lrrr}\toprule
+Material & $h$ [mm] & $E$ [MPa] & $\nu$ \\\midrule
+Madera & 300 & 10000 & 0.30 \\
+Hormigón & 100 & 30000 & 0.20 \\\bottomrule
 \end{tabular}
 \end{table}
 
-Se considera un comportamiento elástico lineal,
-pequeñas deformaciones y adherencia perfecta
-entre ambos materiales. No se incluye el peso
-propio de la estructura.
+Se considera un comportamiento elástico lineal, pequeñas deformaciones y adherencia perfecta entre materiales mediante nodos compartidos. No se incluye el peso propio de la estructura. En el apoyo izquierdo A $(0,0)$ se restringen los desplazamientos horizontal y vertical; en B $(5000,0)$ se restringe únicamente el vertical. La carga base $q=8$ N/mm se aplica hacia abajo sobre la superficie superior mediante fuerzas nodales equivalentes, con media contribución en los extremos.
 
-En el apoyo izquierdo se restringen los
-desplazamientos horizontal y vertical, mientras
-que en el apoyo derecho se restringe únicamente
-el desplazamiento vertical.
+Se utiliza PLANE182 de cuatro nodos, con deformaciones mejoradas (KEYOPT(1)=2) y tensión plana de espesor 200 mm (KEYOPT(3)=3) \cite{plane182}. La automatización se realizó con Python 3.12.10 y PyMAPDL 0.74.1 \cite{pymapdl}, y el motor ANSYS Mechanical APDL Student 2026 R1. Ambas implementaciones consideran igual geometría, materiales, malla, cargas y restricciones.
 
-La carga distribuida del caso base corresponde
-a $q=8$ N/mm, aplicada verticalmente hacia abajo
-sobre la superficie superior de la viga.
-
-Se utiliza el elemento PLANE182 de cuatro nodos,
-con formulación de deformaciones mejoradas
-(KEYOPT(1)=2) y tensión plana con espesor de
-200 mm (KEYOPT(3)=3), según la documentación
-de Ansys \cite{plane182}.
-
-La automatización del modelo y de los estudios
-de convergencia y sensibilidad se realiza
-mediante Python y PyMAPDL \cite{pymapdl}.
-
-
-Para determinar la posición del eje neutro
-y la rigidez equivalente a flexión de la
-sección compuesta, se utilizan las expresiones:
-
+Para determinar el eje neutro y la rigidez equivalente a flexión de la sección compuesta se utilizan:
 \begin{equation}
-\bar{y} =
-\frac{\sum_i E_i A_i y_i}
-{\sum_i E_i A_i}
+\bar y=\frac{\sum_i E_i A_i y_i}{\sum_i E_i A_i},\qquad
+D=\sum_i E_i\left[I_i+A_i(y_i-\bar y)^2\right].
 \end{equation}
-
+La magnitud de la flecha central y las tensiones longitudinales se obtienen mediante:
 \begin{equation}
-D=\sum_i E_i
-\left[I_i+A_i(y_i-\bar{y})^2\right]
+\delta_{\max}=\frac{5qL^4}{384D},\qquad
+\sigma_{x,i}=-\frac{E_i M(y-\bar y)}{D},\qquad M=\frac{qL^2}{8}.
 \end{equation}
-
-La magnitud de la flecha central para una viga
-simplemente apoyada con carga distribuida
-uniforme se obtiene mediante:
-
-\begin{equation}
-\delta_{\max}=\frac{5qL^4}{384D}
-\end{equation}
-
-Las tensiones longitudinales se determinan
-mediante:
-
-\begin{equation}
-\sigma_{x,i}=
--\frac{E_i M(y-\bar{y})}{D},
-\qquad M=\frac{qL^2}{8}
-\end{equation}
+Para el caso base se obtuvo $\bar y=250$ mm y $D=1.7\times10^{13}$ N\,mm$^2$.
 
 \section{Resultados y verificación}
-
-A partir de las expresiones anteriores se obtuvo
-un eje neutro ubicado a 250 mm desde la base
-y una rigidez equivalente a flexión de
-$1.7\times10^{13}$ N\,mm$^2$.
-
-Los resultados analíticos del caso base
-se presentan en el Cuadro \ref{tab:analitica}.
-
+\subsection{Convergencia de malla}
+Se evalúan $U_Y$ en $(2500,0)$, $S_{X,m}$ en $(2500,150)$ y $S_{X,c}$ en $(2500,350)$, recuperando tensiones nodales por material con comandos APDL \cite{get}. Las mallas M1, M2 y M3 poseen 40, 80 y 160 divisiones longitudinales, respectivamente. El Cuadro~\ref{tab:conv} y la Figura~\ref{fig:conv} comparan los resultados con la referencia analítica.
 \begin{table}[htbp]
 \centering
-\caption{Resultados de la referencia analítica.}
-\label{tab:analitica}
-\begin{tabular}{lr}
-\toprule
-Magnitud & Resultado \\
-\midrule
-Desplazamiento central [mm] & -3.829657 \\
-Reacción en A [N] & 20000 \\
-Reacción en B [N] & 20000 \\
-Tensión en madera [MPa] & 1.470588 \\
-Tensión en hormigón [MPa] & -4.411765 \\
-\bottomrule
+\caption{Convergencia y referencia analítica.}\label{tab:conv}
+\begin{tabular}{lrrrrr}\toprule
+Malla & Elementos & Nodos & $U_Y$ [mm] & $S_{X,m}$ [MPa] & $S_{X,c}$ [MPa] \\\midrule
+M1 & 320 & 369 & -3.9308 & 1.4639 & -4.4013 \\
+M2 & 1280 & 1377 & -3.9485 & 1.4655 & -4.4060 \\
+M3 & 5120 & 5313 & -3.9642 & 1.4659 & -4.4071 \\
+Analítica & -- & -- & -3.8297 & 1.4706 & -4.4118 \\\bottomrule
 \end{tabular}
 \end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/convergencia.pdf}
+\caption{Convergencia de $U_Y$ y $S_X$ frente a Euler--Bernoulli.}\label{fig:conv}
+\end{figure}
+\par\noindent\begin{minipage}{\linewidth}
+El error de equilibrio se define como
+$e_R=|R_{Ay}+R_{By}-qL|/(qL)\times100$ y la
+variación de malla como $e_{23}=|X_{M3}-X_{M2}|/|X_{M3}|\times100$.
+La resultante nodal es $-40000$ N y las reacciones son próximas a 20000 N por apoyo, con error de equilibrio inferior a $10^{-6}$\,\% (límite: 0.1\,\%). Entre M2 y M3 las variaciones son 0.3939\,\% en $U_Y$ (límite: 2\,\%), 0.0268\,\% en madera y 0.0264\,\% en hormigón (límites: 5\,\%). Se elige M2: cumple los criterios utilizando 75\,\% menos elementos que M3.
+\end{minipage}\par
 
-Mediante Python se verificó que la resultante
-de las fuerzas nodales corresponde a
-$-40000$ N para las tres discretizaciones.
-También se ejecutaron 27 pruebas unitarias,
-obteniendo resultados satisfactorios.
+Respecto de Euler--Bernoulli, M2 difiere un 3.10\,\% en flecha, 0.35\,\% en $S_{X,m}$ y 0.13\,\% en $S_{X,c}$. La referencia simplifica la deformación por corte; por ello, esta comparación es independiente de los umbrales de convergencia. El APDL base y PyMAPDL con M1 coinciden en las cinco magnitudes extraídas; el caso P22 reproduce M2. Se aprobaron 27 pruebas unitarias y 53 verificaciones, sin rechazos (60 registros informativos).
 
-Para verificar el modelo numérico se consideran
-tres mallas de 320, 1280 y 5120 elementos.
-El error de equilibrio de las reacciones no
-debe superar el 0.1\,\%. Entre las mallas M2
-y M3 se admite una variación máxima del
-2\,\% para el desplazamiento central y del
-5\,\% para las tensiones longitudinales
-en los puntos de consulta.
-
-% Completar con resultados reales de ANSYS:
-% Tabla de convergencia M1, M2 y M3.
-% Equilibrio de reacciones.
-% Comparación APDL y PyMAPDL.
-% Comparación con la referencia analítica.
-% Gráficos de convergencia y sensibilidad.
-% Justificación de la malla seleccionada.
+\subsection{Estudio paramétrico}
+Se resolvieron nueve combinaciones de $q=\{6.4,8.0,9.6\}$ N/mm y $E_c=\{24000,30000,36000\}$ MPa con M2. El Cuadro~\ref{tab:param} presenta las flechas y la Figura~\ref{fig:sens} también muestra las tensiones.
+\begin{table}[htbp]
+\centering
+\caption{Desplazamiento central $U_Y$ [mm] en los nueve casos.}\label{tab:param}
+\begin{tabular}{lrrr}\toprule
+ $q$ [N/mm] & $E_c=24000$ MPa & $E_c=30000$ MPa & $E_c=36000$ MPa \\\midrule
+6.4 & -3.4416 & -3.1588 & -2.9577 \\
+8.0 & -4.3020 & -3.9485 & -3.6971 \\
+9.6 & -5.1624 & -4.7383 & -4.4365 \\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/sensibilidad.pdf}
+\caption{Influencia de $q$ y $E_c$ en desplazamientos y tensiones.}\label{fig:sens}
+\end{figure}
+\par\noindent\begin{minipage}{\linewidth}
+Las reacciones son aproximadamente 16000, 20000 y 24000 N por apoyo según la carga, y los nueve casos cumplen el equilibrio. Para $E_c$ constante, flecha y tensiones crecen proporcionalmente con $q$. Para $q=8$ N/mm, aumentar $E_c$ de 24000 a 36000 MPa reduce la magnitud de la flecha 14.1\,\% y aumenta la magnitud de las tensiones en los puntos estudiados.
+\end{minipage}\par
 
 \section{Interpretación y conclusiones}
+Los resultados analíticos permiten observar que la madera está sometida a tracción y el hormigón a compresión en los puntos centrales de consulta. El eje neutro se encuentra por encima del centro geométrico debido a la mayor rigidez del hormigón. La mayor flecha corresponde a P31 ($-5.1624$ mm), mientras que las mayores magnitudes de tensión ocurren en P33 (1.7927 MPa en madera y $-5.3896$ MPa en hormigón). La malla M2 satisface los criterios de convergencia establecidos.
 
-Los resultados analíticos permiten observar
-que la madera se encuentra sometida a tracción
-y el hormigón a compresión en los puntos
-centrales de consulta.
-
-La posición del eje neutro se encuentra por
-encima del centro geométrico de la sección,
-debido a la mayor rigidez del hormigón.
-
-% Completar después de ejecutar las simulaciones:
-% Interpretación de la convergencia.
-% Influencia de q y Ec.
-% Diferencias entre los modelos.
-% Selección definitiva de la malla.
-
-Entre las limitaciones del modelo se encuentra
-la idealización de la madera como material
-isótropo y la consideración de una unión
-perfecta entre ambos materiales.
-
-Como propuesta de validación experimental,
-se podría medir el desplazamiento vertical
-en el centro de la viga mediante un sensor
-de desplazamiento y comparar los valores
-obtenidos con las predicciones numéricas.
+Entre las limitaciones se encuentran la idealización isótropa de la madera, la unión perfecta entre materiales y el comportamiento lineal. Como validación experimental se propone medir la flecha central mediante un sensor de desplazamiento y contrastarla con el modelo; las comprobaciones numéricas no sustituyen esa validación.
 
 \section*{Declaración de uso de IA}
-
-Para el desarrollo de esta evaluación se utilizó
-ChatGPT como herramienta de apoyo para comprender
-la metodología, desarrollar y revisar el código,
-proponer pruebas unitarias y organizar la
-redacción del informe.
-
-Los cálculos analíticos se contrastaron con
-las expresiones teóricas y se ejecutaron
-pruebas unitarias en Python. El detalle del
-uso de esta herramienta se registra en
-\texttt{USO\_IA.md}.
+Se utilizó ChatGPT como apoyo para comprender la metodología, desarrollar y revisar el código, proponer pruebas unitarias, resolver incidencias de ejecución y organizar la redacción. Los resultados proceden de ANSYS y se contrastaron con cálculos analíticos y pruebas en Python; el detalle se registra en \texttt{USO\_IA.md}.
 
 \bibliographystyle{plain}
 \bibliography{referencias}
-
 \end{document}

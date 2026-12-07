@@ -141,3 +141,155 @@ Se creó el archivo `tests/test_graficos.py`, incorporando dos pruebas unitarias
 
 Se comprobó la creación de archivos PNG y PDF para los gráficos de convergencia y sensibilidad. Los datos utilizados fueron exclusivamente de prueba y no representan resultados de la simulación estructural.
 
+
+
+
+## Ejecución real de ANSYS, validación y cierre del estudio
+
+### Fecha
+
+06/12/2026.
+
+### Predicción / decisión
+
+Se decidió ejecutar el proyecto en un entorno local de Windows con Python 3.12 y ANSYS Mechanical APDL Student 2026 R1, con el objetivo de obtener resultados numéricos reales, completar las verificaciones pendientes y comprobar la reproducibilidad del flujo APDL--PyMAPDL.
+
+Se esperaba que las reacciones equilibraran la carga aplicada, que los resultados se estabilizaran al refinar la malla y que el aumento de rigidez del hormigón redujera la magnitud del desplazamiento vertical.
+
+### Cambio: instalación y configuración
+
+Se creó y activó un entorno virtual local con Python 3.12.10. Se instalaron las dependencias desde `requirements-lock.txt` y se verificó la conexión entre PyMAPDL y el motor de ANSYS Student.
+
+Se ejecutó `python -m pytest -v`, obteniendo **27 pruebas unitarias aprobadas**.
+
+El script `src/verificar_instalacion.py` permitió iniciar y cerrar una sesión de ANSYS. Los registros se conservaron dentro de `salidas/instalacion_*`.
+
+### Incidencia durante la primera ejecución
+
+Al ejecutar inicialmente `python src/ejecutar_apdl_base.py`, ANSYS dejó de responder. El archivo `file0.err` registró un mensaje relacionado con la capacidad `SOLUTION` y la selección del producto de ANSYS.
+
+Se revisaron los archivos `src/ejecutar_apdl_base.py`, `src/sesion.py` y `apdl/modelo_base.mac`. La primera ejecución fue interrumpida y sus registros se conservaron en:
+
+`salidas/apdl_20261206_214341_121444/`
+
+Como prueba de diagnóstico, se modificó el argumento de inicio de ANSYS en `src/sesion.py`, cambiando `nproc=2` por `nproc=1`.
+
+Con esta configuración, la ejecución posterior terminó correctamente. **No se determinó de manera concluyente la causa del bloqueo inicial**, por lo que el cambio se registra como una solución práctica observada y no como demostración de su causa.
+
+### Prueba y evidencia: modelo APDL base
+
+Se ejecutó:
+
+`python src/ejecutar_apdl_base.py`
+
+Los resultados se conservaron en:
+
+`salidas/apdl_20261206_221121_430485/`
+
+El archivo `resultados_apdl.json` registró:
+
+| Magnitud | Resultado |
+|---|---:|
+| Desplazamiento central UY | -3.930829 mm |
+| Reacción vertical A | 19999.999999 N |
+| Reacción vertical B | 19999.999999 N |
+| Tensión SX en madera | +1.463936 MPa |
+| Tensión SX en hormigón | -4.401307 MPa |
+
+La suma de las reacciones fue prácticamente igual a la carga total aplicada de 40000 N. Los signos de las tensiones fueron coherentes con la predicción analítica en los puntos evaluados.
+
+### Prueba y evidencia: convergencia de malla
+
+Se ejecutó:
+
+`python src/estudio.py --fase convergencia`
+
+Los resultados y registros quedaron en:
+
+`salidas/convergencia_20261206_222047_840011/`
+
+| Malla | Elementos | Nodos | UY [mm] | SX madera [MPa] | SX hormigón [MPa] |
+|---|---:|---:|---:|---:|---:|
+| M1 | 320 | 369 | -3.930829 | 1.463936 | -4.401307 |
+| M2 | 1280 | 1377 | -3.948547 | 1.465507 | -4.405954 |
+| M3 | 5120 | 5313 | -3.964161 | 1.465900 | -4.407117 |
+
+Al comparar M2 con M3, utilizando M3 como referencia, se obtuvieron variaciones aproximadas de:
+
+- UY central: 0.3939 %, inferior al límite de 2 %.
+- SX madera: 0.0268 %, inferior al límite de 5 %.
+- SX hormigón: 0.0264 %, inferior al límite de 5 %.
+
+Las tres mallas cumplieron el criterio de equilibrio de fuerzas.
+
+### Decisión: selección de la malla M2
+
+Se seleccionó **M2**, con 1280 elementos y 1377 nodos, porque cumplió los criterios de convergencia establecidos y utiliza un 75 % menos de elementos que M3.
+
+La comparación con Euler--Bernoulli se mantuvo como referencia analítica independiente, distinguiéndola de los criterios de convergencia entre mallas.
+
+### Prueba y evidencia: estudio paramétrico
+
+Se ejecutó:
+
+`python src/estudio.py --fase parametrico --malla M2`
+
+Los resultados se conservaron en:
+
+`salidas/parametrico_20261206_222615_543898/`
+
+Se resolvieron satisfactoriamente nueve combinaciones de carga distribuida (6.4, 8.0 y 9.6 N/mm) y módulo elástico del hormigón (24000, 30000 y 36000 MPa).
+
+Los nueve casos registraron estado `ok`, utilizaron 1280 elementos y 1377 nodos y cumplieron el equilibrio de fuerzas.
+
+Se comprobó que, manteniendo constante el módulo elástico, la magnitud del desplazamiento aumenta proporcionalmente con la carga. Para una carga fija, el aumento del módulo elástico del hormigón reduce la magnitud del desplazamiento.
+
+El caso P22 coincidió con los resultados de M2 del estudio de convergencia, proporcionando una comprobación adicional de reproducibilidad.
+
+### Prueba y evidencia: postprocesamiento
+
+Se ejecutó `src/postproceso.py`, indicando las rutas de los archivos de resultados de APDL, convergencia y estudio paramétrico.
+
+El programa generó `salidas/verificacion.csv` y comunicó:
+
+- 113 verificaciones registradas.
+- 53 aprobadas.
+- 0 no aprobadas.
+- 60 informativas.
+
+Estos resultados corresponden a las comprobaciones implementadas en el proyecto y no constituyen, por sí solos, una validación experimental del modelo.
+
+### Prueba y evidencia: generación de gráficos
+
+Se ejecutó `src/graficos.py` con los resultados de convergencia y sensibilidad.
+
+Se generaron los archivos:
+
+- `informe/figures/convergencia.pdf`
+- `informe/figures/convergencia.png`
+- `informe/figures/sensibilidad.pdf`
+- `informe/figures/sensibilidad.png`
+
+Se revisaron visualmente los gráficos y se incorporaron las versiones PDF al informe LaTeX.
+
+### Informe y comunicación de resultados
+
+Se completó el borrador del informe preparado previamente, incorporando los resultados reales, las verificaciones, los gráficos, la selección de M2, la interpretación del estudio paramétrico y las limitaciones del modelo.
+
+El informe se compiló mediante Overleaf, conservando formato A4, letra de 11 puntos y márgenes de 2.4 cm.
+
+Se comprobó que el PDF final tiene **tres páginas**.
+
+### Uso de inteligencia artificial
+
+Durante esta etapa se utilizó ChatGPT como apoyo para revisar código, interpretar mensajes de error, proponer una prueba de diagnóstico, analizar resultados, comprobar criterios de convergencia y revisar el documento LaTeX.
+
+Las simulaciones y verificaciones reportadas se ejecutaron mediante los programas del proyecto y el motor ANSYS disponible localmente. El uso de IA debe quedar documentado con mayor detalle en `USO_IA.md`.
+
+### Limitaciones y tareas de entrega pendientes
+
+La verificación de equilibrio, la convergencia entre mallas y la comparación con la referencia analítica no sustituyen una validación experimental.
+
+Se debe completar la revisión de `USO_IA.md`, `README.md`, `entrega.json`, la versión del repositorio y el contenido final del ZIP.
+
+El identificador del commit definitivo se incorporará únicamente después de obtenerlo desde Git. No se registra un identificador supuesto.

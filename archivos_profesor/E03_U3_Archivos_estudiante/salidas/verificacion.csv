@@ -1,0 +1,114 @@
+caso,prueba,valor,referencia,tolerancia,unidad,cumple,observacion
+M1,Resultante nodal calculada,-40000.0,-40000.0,1e-06,N,True,"Comprobacion previa al solver, caso base"
+M2,Resultante nodal calculada,-40000.0,-40000.0,1e-06,N,True,"Comprobacion previa al solver, caso base"
+M3,Resultante nodal calculada,-40000.0,-40000.0,1e-06,N,True,"Comprobacion previa al solver, caso base"
+CONV_M1,Equilibrio vertical,4.304056346882134e-09,0,0.1,%,True,Suma de reacciones frente a q*L
+CONV_M2,Equilibrio vertical,1.1785741662606596e-08,0,0.1,%,True,Suma de reacciones frente a q*L
+CONV_M3,Equilibrio vertical,6.129823304945603e-08,0,0.1,%,True,Suma de reacciones frente a q*L
+P11,Equilibrio vertical,1.0997791832778604e-08,0,0.1,%,True,Suma de reacciones frente a q*L
+P12,Equilibrio vertical,1.1785982678702567e-08,0,0.1,%,True,Suma de reacciones frente a q*L
+P13,Equilibrio vertical,9.161658454104327e-09,0,0.1,%,True,Suma de reacciones frente a q*L
+P21,Equilibrio vertical,1.0997937351930887e-08,0,0.1,%,True,Suma de reacciones frente a q*L
+P22,Equilibrio vertical,1.1785741662606596e-08,0,0.1,%,True,Suma de reacciones frente a q*L
+P23,Equilibrio vertical,9.161267371382564e-09,0,0.1,%,True,Suma de reacciones frente a q*L
+P31,Equilibrio vertical,1.099859521976517e-08,0,0.1,%,True,Suma de reacciones frente a q*L
+P32,Equilibrio vertical,1.1785944783089992e-08,0,0.1,%,True,Suma de reacciones frente a q*L
+P33,Equilibrio vertical,9.161188548508411e-09,0,0.1,%,True,Suma de reacciones frente a q*L
+M2-M3,Convergencia u_c_mm,0.39387644114835857,0,2,%,True,Comparacion respecto de la malla fina M3
+M2-M3,Convergencia sx_m_MPa,0.026823919812703413,0,5,%,True,Comparacion respecto de la malla fina M3
+M2-M3,Convergencia sx_c_MPa,0.026394673674951137,0,5,%,True,Comparacion respecto de la malla fina M3
+M1,APDL vs PyMAPDL u_c_mm,0.0,0,0.1,%,True,APDL=-3.9308286500381517; PyMAPDL=-3.9308286500381517
+M1,APDL vs PyMAPDL RAy_N,0.0,0,0.1,%,True,APDL=19999.999999155425; PyMAPDL=19999.999999155425
+M1,APDL vs PyMAPDL RBy_N,0.0,0,0.1,%,True,APDL=19999.999999122956; PyMAPDL=19999.999999122956
+M1,APDL vs PyMAPDL sx_m_MPa,0.0,0,0.1,%,True,APDL=1.4639357328414917; PyMAPDL=1.4639357328414917
+M1,APDL vs PyMAPDL sx_c_MPa,0.0,0,0.1,%,True,APDL=-4.401307106018066; PyMAPDL=-4.401307106018066
+CONV_M1,Comparacion analitica u_c_mm,2.64179770979622,0,,%,No aplica,Solver=-3.9308286500381517; Euler-Bernoulli=-3.829656862745098. Sin umbral obligatorio.
+CONV_M1,Comparacion analitica RAy_N,4.2228748498018834e-09,0,,%,No aplica,Solver=19999.999999155425; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+CONV_M1,Comparacion analitica RBy_N,4.385219654068351e-09,0,,%,No aplica,Solver=19999.999999122956; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+CONV_M1,Comparacion analitica sx_m_MPa,0.4523701667785715,0,,%,No aplica,Solver=1.4639357328414917; Euler-Bernoulli=1.4705882352941178. Sin umbral obligatorio.
+CONV_M1,Comparacion analitica sx_c_MPa,0.23703893025716855,0,,%,No aplica,Solver=-4.401307106018066; Euler-Bernoulli=-4.411764705882353. Sin umbral obligatorio.
+CONV_M2,Comparacion analitica u_c_mm,3.1044709419538172,0,,%,No aplica,Solver=-3.9485474472255597; Euler-Bernoulli=-3.829656862745098. Sin umbral obligatorio.
+CONV_M2,Comparacion analitica RAy_N,1.225771484314464e-08,0,,%,No aplica,Solver=19999.999997548457; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+CONV_M2,Comparacion analitica RBy_N,1.1313786671962588e-08,0,,%,No aplica,Solver=19999.999997737243; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+CONV_M2,Comparacion analitica sx_m_MPa,0.3455381393432688,0,,%,No aplica,Solver=1.4655067920684814; Euler-Bernoulli=1.4705882352941178. Sin umbral obligatorio.
+CONV_M2,Comparacion analitica sx_c_MPa,0.13170655568441464,0,,%,No aplica,Solver=-4.405954122543335; Euler-Bernoulli=-4.411764705882353. Sin umbral obligatorio.
+CONV_M3,Comparacion analitica u_c_mm,3.5121810367765187,0,,%,No aplica,Solver=-3.964161344852042; Euler-Bernoulli=-3.829656862745098. Sin umbral obligatorio.
+CONV_M3,Comparacion analitica RAy_N,4.7364810598082844e-08,0,,%,No aplica,Solver=19999.999990527038; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+CONV_M3,Comparacion analitica RBy_N,7.523167369072326e-08,0,,%,No aplica,Solver=19999.999984953665; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+CONV_M3,Comparacion analitica sx_m_MPa,0.3187997341156077,0,,%,No aplica,Solver=1.4659000039100647; Euler-Bernoulli=1.4705882352941178. Sin umbral obligatorio.
+CONV_M3,Comparacion analitica sx_c_MPa,0.10533968607585345,0,,%,No aplica,Solver=-4.4071173667907715; Euler-Bernoulli=-4.411764705882353. Sin umbral obligatorio.
+P11,Comparacion analitica u_c_mm,2.8624067026187188,0,,%,No aplica,Solver=-3.4415955133370826; Euler-Bernoulli=-3.345824411134904. Sin umbral obligatorio.
+P11,Comparacion analitica RAy_N,1.0201256372965872e-08,0,,%,No aplica,Solver=15999.999998367799; Euler-Bernoulli=16000.0. Sin umbral obligatorio.
+P11,Comparacion analitica RBy_N,1.179431592390756e-08,0,,%,No aplica,Solver=15999.99999811291; Euler-Bernoulli=16000.0. Sin umbral obligatorio.
+P11,Comparacion analitica sx_m_MPa,0.33353504166008,0,,%,No aplica,Solver=1.1382322907447815; Euler-Bernoulli=1.1420413990007139. Sin umbral obligatorio.
+P11,Comparacion analitica sx_c_MPa,0.11970199644565899,0,,%,No aplica,Solver=-3.422023057937622; Euler-Bernoulli=-3.4261241970021414. Sin umbral obligatorio.
+P12,Comparacion analitica u_c_mm,3.104470941953872,0,,%,No aplica,Solver=-3.1588379577804497; Euler-Bernoulli=-3.0637254901960786. Sin umbral obligatorio.
+P12,Comparacion analitica RAy_N,1.2257612524990692e-08,0,,%,No aplica,Solver=15999.999998038782; Euler-Bernoulli=16000.0. Sin umbral obligatorio.
+P12,Comparacion analitica RBy_N,1.1314364201098215e-08,0,,%,No aplica,Solver=15999.999998189702; Euler-Bernoulli=16000.0. Sin umbral obligatorio.
+P12,Comparacion analitica sx_m_MPa,0.34554421901703214,0,,%,No aplica,Solver=1.1724053621292114; Euler-Bernoulli=1.1764705882352942. Sin umbral obligatorio.
+P12,Comparacion analitica sx_c_MPa,0.13170858224232695,0,,%,No aplica,Solver=-3.5247632265090942; Euler-Bernoulli=-3.5294117647058822. Sin umbral obligatorio.
+P13,Comparacion analitica u_c_mm,3.3010742220020757,0,,%,No aplica,Solver=-2.957666522056739; Euler-Bernoulli=-2.8631517574546055. Sin umbral obligatorio.
+P13,Comparacion analitica RAy_N,8.169888587872266e-09,0,,%,No aplica,Solver=15999.999998692818; Euler-Bernoulli=16000.0. Sin umbral obligatorio.
+P13,Comparacion analitica RBy_N,1.0153428320336388e-08,0,,%,No aplica,Solver=15999.999998375451; Euler-Bernoulli=16000.0. Sin umbral obligatorio.
+P13,Comparacion analitica sx_m_MPa,0.3568520396947719,0,,%,No aplica,Solver=1.1951202154159544; Euler-Bernoulli=1.1994002998500746. Sin umbral obligatorio.
+P13,Comparacion analitica sx_c_MPa,0.1430161645015308,0,,%,No aplica,Solver=-3.5930548906326294; Euler-Bernoulli=-3.5982008995502257. Sin umbral obligatorio.
+P21,Comparacion analitica u_c_mm,2.8624067026187054,0,,%,No aplica,Solver=-4.301994391671353; Euler-Bernoulli=-4.18228051391863. Sin umbral obligatorio.
+P21,Comparacion analitica RAy_N,1.0200856195297091e-08,0,,%,No aplica,Solver=19999.99999795983; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+P21,Comparacion analitica RBy_N,1.1795018508564681e-08,0,,%,No aplica,Solver=19999.999997640996; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+P21,Comparacion analitica sx_m_MPa,0.33353608548642555,0,,%,No aplica,Solver=1.4227903485298157; Euler-Bernoulli=1.4275517487508924. Sin umbral obligatorio.
+P21,Comparacion analitica sx_c_MPa,0.11969782114029764,0,,%,No aplica,Solver=-4.277529001235962; Euler-Bernoulli=-4.282655246252677. Sin umbral obligatorio.
+P22,Comparacion analitica u_c_mm,3.1044709419538172,0,,%,No aplica,Solver=-3.9485474472255597; Euler-Bernoulli=-3.829656862745098. Sin umbral obligatorio.
+P22,Comparacion analitica RAy_N,1.225771484314464e-08,0,,%,No aplica,Solver=19999.999997548457; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+P22,Comparacion analitica RBy_N,1.1313786671962588e-08,0,,%,No aplica,Solver=19999.999997737243; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+P22,Comparacion analitica sx_m_MPa,0.3455381393432688,0,,%,No aplica,Solver=1.4655067920684814; Euler-Bernoulli=1.4705882352941178. Sin umbral obligatorio.
+P22,Comparacion analitica sx_c_MPa,0.13170655568441464,0,,%,No aplica,Solver=-4.405954122543335; Euler-Bernoulli=-4.411764705882353. Sin umbral obligatorio.
+P23,Comparacion analitica u_c_mm,3.30107422200206,0,,%,No aplica,Solver=-3.697083152570923; Euler-Bernoulli=-3.578939696818257. Sin umbral obligatorio.
+P23,Comparacion analitica RAy_N,8.169790817191825e-09,0,,%,No aplica,Solver=19999.999998366042; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+P23,Comparacion analitica RBy_N,1.0152743925573304e-08,0,,%,No aplica,Solver=19999.99999796945; Euler-Bernoulli=20000.0. Sin umbral obligatorio.
+P23,Comparacion analitica sx_m_MPa,0.356854027509653,0,,%,No aplica,Solver=1.4939002394676208; Euler-Bernoulli=1.4992503748125932. Sin umbral obligatorio.
+P23,Comparacion analitica sx_c_MPa,0.14301947752636465,0,,%,No aplica,Solver=-4.491318464279175; Euler-Bernoulli=-4.497751124437782. Sin umbral obligatorio.
+P31,Comparacion analitica u_c_mm,2.8624067026187414,0,,%,No aplica,Solver=-5.162393270005625; Euler-Bernoulli=-5.0187366167023555. Sin umbral obligatorio.
+P31,Comparacion analitica RAy_N,1.0202575140283443e-08,0,,%,No aplica,Solver=23999.999997551382; Euler-Bernoulli=24000.0. Sin umbral obligatorio.
+P31,Comparacion analitica RBy_N,1.1794615299246896e-08,0,,%,No aplica,Solver=23999.999997169292; Euler-Bernoulli=24000.0. Sin umbral obligatorio.
+P31,Comparacion analitica sx_m_MPa,0.33353330194949127,0,,%,No aplica,Solver=1.7073484659194946; Euler-Bernoulli=1.7130620985010705. Sin umbral obligatorio.
+P31,Comparacion analitica sx_c_MPa,0.1196996768315751,0,,%,No aplica,Solver=-5.133034706115723; Euler-Bernoulli=-5.139186295503213. Sin umbral obligatorio.
+P32,Comparacion analitica u_c_mm,3.1044709419538865,0,,%,No aplica,Solver=-4.738256936670675; Euler-Bernoulli=-4.595588235294118. Sin umbral obligatorio.
+P32,Comparacion analitica RAy_N,1.2257472311224168e-08,0,,%,No aplica,Solver=23999.999997058207; Euler-Bernoulli=24000.0. Sin umbral obligatorio.
+P32,Comparacion analitica RBy_N,1.1314417254955819e-08,0,,%,No aplica,Solver=23999.99999728454; Euler-Bernoulli=24000.0. Sin umbral obligatorio.
+P32,Comparacion analitica sx_m_MPa,0.3455408414204886,0,,%,No aplica,Solver=1.758608102798462; Euler-Bernoulli=1.7647058823529411. Sin umbral obligatorio.
+P32,Comparacion analitica sx_c_MPa,0.13170745637681452,0,,%,No aplica,Solver=-5.287144899368286; Euler-Bernoulli=-5.294117647058823. Sin umbral obligatorio.
+P33,Comparacion analitica u_c_mm,3.30107422200206,0,,%,No aplica,Solver=-4.436499783085107; Euler-Bernoulli=-4.294727636181908. Sin umbral obligatorio.
+P33,Comparacion analitica RAy_N,8.169248152019766e-09,0,,%,No aplica,Solver=23999.99999803938; Euler-Bernoulli=24000.0. Sin umbral obligatorio.
+P33,Comparacion analitica RBy_N,1.0153144103242084e-08,0,,%,No aplica,Solver=23999.999997563245; Euler-Bernoulli=24000.0. Sin umbral obligatorio.
+P33,Comparacion analitica sx_m_MPa,0.35685203969474727,0,,%,No aplica,Solver=1.7926803231239319; Euler-Bernoulli=1.7991004497751117. Sin umbral obligatorio.
+P33,Comparacion analitica sx_c_MPa,0.14301947752634492,0,,%,No aplica,Solver=-5.38958215713501; Euler-Bernoulli=-5.397301349325337. Sin umbral obligatorio.
+P11,Linealidad u_c_mm,0.0,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P11,Linealidad RAy_N,4.0927261583956696e-13,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P11,Linealidad RBy_N,6.934897101836549e-13,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P11,Linealidad sx_m_MPa,1.047319526290998e-06,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P11,Linealidad sx_c_MPa,4.180309115814154e-06,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P31,Linealidad u_c_mm,3.440956057573498e-14,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P31,Linealidad RAy_N,1.7128816885137436e-12,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P31,Linealidad RBy_N,4.092726158460915e-13,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P31,Linealidad sx_m_MPa,2.792852083114559e-06,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P31,Linealidad sx_c_MPa,1.8579151510486134e-06,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P12,Linealidad u_c_mm,5.62345034199983e-14,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P12,Linealidad RAy_N,1.023181539619963e-13,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P12,Linealidad RBy_N,5.798028724458394e-13,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P12,Linealidad sx_m_MPa,6.100754195849329e-06,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P12,Linealidad sx_c_MPa,2.0292305570699045e-06,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P32,Linealidad u_c_mm,7.497933789333108e-14,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P32,Linealidad RAy_N,2.4253192050250973e-13,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P32,Linealidad RBy_N,6.214880462818149e-13,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P32,Linealidad sx_m_MPa,2.711446313475087e-06,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P32,Linealidad sx_c_MPa,9.018802419870148e-07,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P13,Linealidad u_c_mm,0.0,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P13,Linealidad RAy_N,1.023181539578136e-13,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P13,Linealidad RBy_N,6.934897101722659e-13,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P13,Linealidad sx_m_MPa,1.9949338792353273e-06,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P13,Linealidad sx_c_MPa,3.3177698959361565e-06,0,0.1,%,True,Ec fijo; factor de carga=0.8
+P33,Linealidad u_c_mm,0.0,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P33,Linealidad RAy_N,5.456968211083393e-13,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P33,Linealidad RBy_N,3.9411437080828237e-13,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P33,Linealidad sx_m_MPa,1.994933910200777e-06,0,0.1,%,True,Ec fijo; factor de carga=1.2
+P33,Linealidad sx_c_MPa,0.0,0,0.1,%,True,Ec fijo; factor de carga=1.2

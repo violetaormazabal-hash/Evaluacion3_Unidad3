@@ -1,0 +1,5 @@
+! APDL log script generated using PyMAPDL (ansys.mapdl.core 0.74.1)
+/STATUS,PROD
+/OUT,_input_tmp_rcmoyerjgt_.out
+/INP,'C:\Users\viole\Downloads\Evaluacion3_Unidad3-main\Evaluacion3_Unidad3-main\archivos_profesor\E03_U3_Archivos_estudiante\salidas\apdl_20261206_214341_121444\modelo_base.mac'
+/OUT,/INQUIRE,,DIRECTORY,,

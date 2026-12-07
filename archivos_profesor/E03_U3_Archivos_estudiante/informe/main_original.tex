@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,siunitx,url}
+
+
+\title{Análisis estructural de una viga bicapa
+mediante APDL y PyMAPDL}
+
+\author{Violeta Ormazábal Leiva\\
+Florencia Vargas Garrido}\\
+
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Problema y objetivo}
+
+El presente informe tiene como objetivo analizar el
+comportamiento estructural de una viga simplemente
+apoyada, compuesta por una capa inferior de madera
+y una capa superior de hormigón, sometida a una
+carga uniformemente distribuida.
+
+Para esto se plantea un modelo bidimensional
+mediante APDL y PyMAPDL, considerando tres
+discretizaciones de malla. Se busca evaluar la
+influencia del refinamiento de la malla, la carga
+aplicada y el módulo de elasticidad del hormigón
+sobre los desplazamientos y las tensiones de la viga.
+
+Además, se utiliza la teoría de Euler-Bernoulli
+como referencia analítica independiente para
+comparar los resultados numéricos.
+
+\section{Datos, supuestos y método}
+
+La viga presenta una longitud de 5000 mm,
+un ancho constante de 200 mm y una altura
+total de 400 mm. Las propiedades de los materiales
+se presentan en el Cuadro \ref{tab:materiales}.
+
+\begin{table}[htbp]
+\centering
+\caption{Propiedades de los materiales.}
+\label{tab:materiales}
+\begin{tabular}{lrrr}
+\toprule
+Material & $h$ [mm] & $E$ [MPa] & $\nu$ \\
+\midrule
+Madera   & 300 & 10000 & 0.30 \\
+Hormigón & 100 & 30000 & 0.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Se considera un comportamiento elástico lineal,
+pequeñas deformaciones y adherencia perfecta
+entre ambos materiales. No se incluye el peso
+propio de la estructura.
+
+En el apoyo izquierdo se restringen los
+desplazamientos horizontal y vertical, mientras
+que en el apoyo derecho se restringe únicamente
+el desplazamiento vertical.
+
+La carga distribuida del caso base corresponde
+a $q=8$ N/mm, aplicada verticalmente hacia abajo
+sobre la superficie superior de la viga.
+
+Se utiliza el elemento PLANE182 de cuatro nodos,
+con formulación de deformaciones mejoradas
+(KEYOPT(1)=2) y tensión plana con espesor de
+200 mm (KEYOPT(3)=3), según la documentación
+de Ansys \cite{plane182}.
+
+La automatización del modelo y de los estudios
+de convergencia y sensibilidad se realiza
+mediante Python y PyMAPDL \cite{pymapdl}.
+
+
+Para determinar la posición del eje neutro
+y la rigidez equivalente a flexión de la
+sección compuesta, se utilizan las expresiones:
+
+\begin{equation}
+\bar{y} =
+\frac{\sum_i E_i A_i y_i}
+{\sum_i E_i A_i}
+\end{equation}
+
+\begin{equation}
+D=\sum_i E_i
+\left[I_i+A_i(y_i-\bar{y})^2\right]
+\end{equation}
+
+La magnitud de la flecha central para una viga
+simplemente apoyada con carga distribuida
+uniforme se obtiene mediante:
+
+\begin{equation}
+\delta_{\max}=\frac{5qL^4}{384D}
+\end{equation}
+
+Las tensiones longitudinales se determinan
+mediante:
+
+\begin{equation}
+\sigma_{x,i}=
+-\frac{E_i M(y-\bar{y})}{D},
+\qquad M=\frac{qL^2}{8}
+\end{equation}
+
+\section{Resultados y verificación}
+
+A partir de las expresiones anteriores se obtuvo
+un eje neutro ubicado a 250 mm desde la base
+y una rigidez equivalente a flexión de
+$1.7\times10^{13}$ N\,mm$^2$.
+
+Los resultados analíticos del caso base
+se presentan en el Cuadro \ref{tab:analitica}.
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados de la referencia analítica.}
+\label{tab:analitica}
+\begin{tabular}{lr}
+\toprule
+Magnitud & Resultado \\
+\midrule
+Desplazamiento central [mm] & -3.829657 \\
+Reacción en A [N] & 20000 \\
+Reacción en B [N] & 20000 \\
+Tensión en madera [MPa] & 1.470588 \\
+Tensión en hormigón [MPa] & -4.411765 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mediante Python se verificó que la resultante
+de las fuerzas nodales corresponde a
+$-40000$ N para las tres discretizaciones.
+También se ejecutaron 27 pruebas unitarias,
+obteniendo resultados satisfactorios.
+
+Para verificar el modelo numérico se consideran
+tres mallas de 320, 1280 y 5120 elementos.
+El error de equilibrio de las reacciones no
+debe superar el 0.1\,\%. Entre las mallas M2
+y M3 se admite una variación máxima del
+2\,\% para el desplazamiento central y del
+5\,\% para las tensiones longitudinales
+en los puntos de consulta.
+
+% Completar con resultados reales de ANSYS:
+% Tabla de convergencia M1, M2 y M3.
+% Equilibrio de reacciones.
+% Comparación APDL y PyMAPDL.
+% Comparación con la referencia analítica.
+% Gráficos de convergencia y sensibilidad.
+% Justificación de la malla seleccionada.
+
+\section{Interpretación y conclusiones}
+
+Los resultados analíticos permiten observar
+que la madera se encuentra sometida a tracción
+y el hormigón a compresión en los puntos
+centrales de consulta.
+
+La posición del eje neutro se encuentra por
+encima del centro geométrico de la sección,
+debido a la mayor rigidez del hormigón.
+
+% Completar después de ejecutar las simulaciones:
+% Interpretación de la convergencia.
+% Influencia de q y Ec.
+% Diferencias entre los modelos.
+% Selección definitiva de la malla.
+
+Entre las limitaciones del modelo se encuentra
+la idealización de la madera como material
+isótropo y la consideración de una unión
+perfecta entre ambos materiales.
+
+Como propuesta de validación experimental,
+se podría medir el desplazamiento vertical
+en el centro de la viga mediante un sensor
+de desplazamiento y comparar los valores
+obtenidos con las predicciones numéricas.
+
+\section*{Declaración de uso de IA}
+
+Para el desarrollo de esta evaluación se utilizó
+ChatGPT como herramienta de apoyo para comprender
+la metodología, desarrollar y revisar el código,
+proponer pruebas unitarias y organizar la
+redacción del informe.
+
+Los cálculos analíticos se contrastaron con
+las expresiones teóricas y se ejecutaron
+pruebas unitarias en Python. El detalle del
+uso de esta herramienta se registra en
+\texttt{USO\_IA.md}.
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+
+\end{document}
