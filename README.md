@@ -87,7 +87,7 @@ Evaluacion3_Unidad3/
 Desde una terminal, ejecutar:
 
 ```bash
-git clone https://github.com/FlorenciaaVargas/Evaluacion3_Unidad3.git
+git clone https://github.com/violetaormazabal-hash/Evaluacion3_Unidad3.git
 cd Evaluacion3_Unidad3
 cd archivos_profesor/E03_U3_Archivos_estudiante
 ```
@@ -311,6 +311,8 @@ El estudio se completó localmente con Python 3.12.10, PyMAPDL 0.74.1 y ANSYS Me
 Se seleccionó la malla M2 porque M2→M3 presenta diferencias de 0.3939 % en desplazamiento, 0.0268 % en tensión de madera y 0.0264 % en tensión de hormigón, dentro de los límites establecidos. M2 utiliza un 75 % menos de elementos que M3.
 
 **Incidencia documentada:** la primera ejecución de ANSYS no completó la solución. Se probó cambiar `nproc=2` por `nproc=1` en `src/sesion.py` y las ejecuciones posteriores fueron satisfactorias. No se atribuye de forma concluyente el fallo a ese parámetro; revisar `BITACORA.md` y los registros originales.
+
+Los dos cuadros numéricos del informe se actualizan en informe/tablas/ al ejecutar el postproceso completo.
 
 ### Reproducción del posprocesamiento final
 

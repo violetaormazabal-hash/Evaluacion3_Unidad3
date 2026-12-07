@@ -102,3 +102,7 @@ La redacción final del informe y las conclusiones deben ser revisadas y compren
 El uso de ChatGPT se declara de manera explícita para transparentar su participación en el desarrollo, la revisión técnica y la preparación de la documentación.
 
 Las simulaciones, archivos de salida, pruebas y registros permiten comprobar los resultados reportados. La responsabilidad sobre el contenido presentado y las decisiones finales corresponde a las integrantes del equipo.
+
+## 7 de diciembre de 2026 · Revisión del producto grupal
+
+Se solicitó a ChatGPT corregir la trazabilidad del informe y automatizar sus cuadros desde los CSV. Se incorporaron cambios en el postproceso, el informe y la documentación. Violeta proporcionó la descripción de aportes y revisión cruzada. Se regeneraron las tablas con los CSV conservados y se cotejaron las verificaciones con el archivo original.
