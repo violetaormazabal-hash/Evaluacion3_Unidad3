@@ -10,7 +10,7 @@ def sesion_mapdl(directory):
     from ansys.mapdl.core import launch_mapdl
     directory = Path(directory).resolve()
     directory.mkdir(parents=True, exist_ok=True)
-    options = dict(run_location=str(directory), nproc=2)
+    options = dict(run_location=str(directory), nproc=1)
     exe = os.environ.get("MAPDL_EXECUTABLE")
     if exe:
         options["exec_file"] = exe
