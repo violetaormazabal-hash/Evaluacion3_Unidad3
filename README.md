@@ -297,19 +297,32 @@ Para consultar el identificador de la versión del repositorio:
 git rev-parse HEAD
 ```
 
-## 13. Estado del desarrollo
+## 13. Estado del desarrollo y evidencia de ejecución
 
-Actualmente se cuenta con:
+El estudio se completó localmente con Python 3.12.10, PyMAPDL 0.74.1 y ANSYS Mechanical APDL Student 2026 R1. Se registraron 27 pruebas unitarias aprobadas, ejecución APDL M1, convergencia de tres mallas, nueve casos paramétricos, postproceso y dos gráficos automáticos. La copia publicada del repositorio debe incluir los CSV y registros de estas ejecuciones para considerarse reproducible.
 
-- Referencia analítica implementada y comprobada.
-- Modelo APDL programado.
-- Modelo PyMAPDL programado.
-- 27 pruebas unitarias aprobadas.
-- Verificación previa de las cargas nodales.
-- Funciones de postproceso y generación de gráficos.
-- Borrador del informe en LaTeX.
+- APDL M1: `salidas/apdl_20261206_221121_430485/resultados_apdl.json`.
+- Convergencia: `salidas/convergencia_20261206_222047_840011/resultados.csv`. M1=320, M2=1280 y M3=5120 elementos.
+- Paramétrico: `salidas/parametrico_20261206_222615_543898/resultados.csv` (9 casos, todos en estado `ok`).
+- Verificación: `salidas/verificacion.csv` (53 aprobadas, 0 reprobadas y 60 informativas).
+- Figuras: `informe/figures/convergencia.pdf` y `informe/figures/sensibilidad.pdf`.
+- Informe: `informe/main.tex`, `informe/referencias.bib` y PDF final de tres páginas.
 
-Se encuentra pendiente la ejecución efectiva del motor ANSYS, la obtención de resultados numéricos, la selección definitiva de la malla y la incorporación de los gráficos y verificaciones al informe final.
+Se seleccionó la malla M2 porque M2→M3 presenta diferencias de 0.3939 % en desplazamiento, 0.0268 % en tensión de madera y 0.0264 % en tensión de hormigón, dentro de los límites establecidos. M2 utiliza un 75 % menos de elementos que M3.
+
+**Incidencia documentada:** la primera ejecución de ANSYS no completó la solución. Se probó cambiar `nproc=2` por `nproc=1` en `src/sesion.py` y las ejecuciones posteriores fueron satisfactorias. No se atribuye de forma concluyente el fallo a ese parámetro; revisar `BITACORA.md` y los registros originales.
+
+### Reproducción del posprocesamiento final
+
+Desde `archivos_profesor/E03_U3_Archivos_estudiante`, con el entorno activado:
+
+```powershell
+python src/postproceso.py --convergencia "salidas/convergencia_20261206_222047_840011/resultados.csv" --parametrico "salidas/parametrico_20261206_222615_543898/resultados.csv" --apdl "salidas/apdl_20261206_221121_430485/resultados_apdl.json"
+python src/graficos.py --convergencia "salidas/convergencia_20261206_222047_840011/resultados.csv" --parametrico "salidas/parametrico_20261206_222615_543898/resultados.csv"
+python verificar_entrega.py .
+```
+
+El informe contiene una comparación teórica independiente; las verificaciones numéricas no sustituyen una validación experimental. La entrega requiere que `entrega.json` contenga el identificador completo de un commit publicado con los archivos evaluados.
 
 ## 14. Uso de inteligencia artificial
 
