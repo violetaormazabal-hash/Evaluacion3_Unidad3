@@ -39,8 +39,6 @@ Los resultados analíticos del caso base fueron:
 Los resultados coinciden con los cálculos teóricos. Queda pendiente la comparación con las simulaciones de ANSYS.
 
 
-## Commit
-
 
 ## Desarrollo del modelo PyMAPDL y verificaciones numéricas
 
@@ -293,3 +291,12 @@ La verificación de equilibrio, la convergencia entre mallas y la comparación c
 Se debe completar la revisión de `USO_IA.md`, `README.md`, `entrega.json`, la versión del repositorio y el contenido final del ZIP.
 
 El identificador del commit definitivo se incorporará únicamente después de obtenerlo desde Git. No se registra un identificador supuesto.
+
+## Cierre y revisión cruzada · 7 de diciembre de 2026
+
+El producto previo a esta revisión quedó registrado en el commit 8b57513a34d536c942f9d01faa600b425140460b.
+
+| Integrante | Aporte | Revisión cruzada |
+|---|---|---|
+| Violeta Ormazábal Leiva | Trabajo en ANSYS y Python, ejecución de los modelos e incorporación de los resultados al informe. | Revisó los archivos enviados por Florencia, principalmente el informe. |
+| Florencia Vargas Garrido | Redacción de la mayor parte del informe entregable. | Revisó los resultados obtenidos por Violeta con ANSYS y Python. |

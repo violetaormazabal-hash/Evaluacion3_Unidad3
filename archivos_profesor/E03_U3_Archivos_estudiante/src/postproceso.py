@@ -399,6 +399,43 @@ def verificar_apdl_pymapdl(apdl, pymapdl, p):
     return filas
 
 
+def escribir_tablas(conv, param, p, verificaciones):
+    """Genera las filas de los cuadros numéricos del informe."""
+    destino = ROOT / "informe" / "tablas"
+    destino.mkdir(exist_ok=True)
+    variables = ("u_c_mm", "sx_m_MPa", "sx_c_MPa")
+    filas = []
+    for caso in sorted(conv, key=lambda fila: fila["malla"]):
+        filas.append([caso["malla"], caso["nelem"], caso["nnodos"],
+                      *(f"{caso[v]:.4f}" for v in variables)])
+    ref = referencia(p, p["q_N_mm"], p["Ec_MPa"])
+    filas.append(["Analítica", "--", "--", f"{-ref['flecha_mm']:.4f}",
+                  f"{ref['sx_m_MPa']:.4f}", f"{ref['sx_c_MPa']:.4f}"])
+    cambios = {fila["prueba"]: fila for fila in verificaciones
+               if fila["caso"] == "M2-M3"}
+    pruebas = [cambios["Convergencia " + v] for v in variables]
+    if any(f["unidad"] != "%" for f in pruebas):
+        raise ValueError("El cuadro porcentual requiere referencias no nulas.")
+    filas.append([r"Cambio [\%]", "--", "--", *(f"{f['valor']:.4f}" for f in pruebas)])
+    filas.append([r"Límite [\%]", "--", "--", *(f["tolerancia"] for f in pruebas)])
+    barrido = {(r["q_N_mm"], r["Ec_MPa"]): r["u_c_mm"] for r in param}
+    modulos = sorted({ec for _, ec in barrido})
+    sensibilidad = [[f"{q:.1f}", *(f"{barrido[q, ec]:.4f}" for ec in modulos)]
+                    for q in sorted({q for q, _ in barrido})]
+    for nombre, tabla in [("convergencia", filas), ("sensibilidad", sensibilidad)]:
+        texto = "\n".join(" & ".join(map(str, fila)) + r" \\" for fila in tabla)
+        if nombre == "convergencia":
+            formato = "lrrrrr"
+            cabecera = r"Malla & Elementos & Nodos & $U_Y$ [mm] & $S_{X,m}$ [MPa] & $S_{X,c}$ [MPa]"
+        else:
+            formato = "lrrr"
+            cabecera = " & ".join([r"$q$ [N/mm]"] + [f"$E_c={ec:g}$ MPa" for ec in modulos])
+        texto = (r"\begin{tabular}{" + formato + r"}\toprule" + "\n" +
+                 cabecera + r" \\\midrule" + "\n" + texto +
+                 "\n" + r"\bottomrule\end{tabular}")
+        (destino / (nombre + ".tex")).write_text(texto + "\n", encoding="utf-8")
+
+
 def main():
 
     import argparse
@@ -536,6 +573,7 @@ def main():
         verificar_linealidad(param)
     )
 
+    escribir_tablas(conv, param, p, filas)
     destino = SALIDAS / "verificacion.csv"
 
     guardar_verificaciones(filas, destino)

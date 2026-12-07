@@ -30,7 +30,7 @@ Hormigón & 100 & 30000 & 0.20 \\\bottomrule
 
 Se considera un comportamiento elástico lineal, pequeñas deformaciones y adherencia perfecta entre materiales mediante nodos compartidos. No se incluye el peso propio de la estructura. En el apoyo izquierdo A $(0,0)$ se restringen los desplazamientos horizontal y vertical; en B $(5000,0)$ se restringe únicamente el vertical. La carga base $q=8$ N/mm se aplica hacia abajo sobre la superficie superior mediante fuerzas nodales equivalentes, con media contribución en los extremos.
 
-Se utiliza PLANE182 de cuatro nodos, con deformaciones mejoradas (KEYOPT(1)=2) y tensión plana de espesor 200 mm (KEYOPT(3)=3) \cite{plane182}. La automatización se realizó con Python 3.12.10 y PyMAPDL 0.74.1 \cite{pymapdl}, y el motor ANSYS Mechanical APDL Student 2026 R1. Ambas implementaciones consideran igual geometría, materiales, malla, cargas y restricciones.
+Se utiliza PLANE182 de cuatro nodos, con deformaciones mejoradas (KEYOPT(1)=2) y tensión plana de espesor 200 mm (KEYOPT(3)=3) \cite{plane182}. La automatización se realizó con Python 3.12.10 y PyMAPDL 0.74.1 \cite{pymapdl}, y el motor ANSYS Mechanical APDL Student 2026 R1. En APDL, \texttt{ET}, \texttt{KEYOPT} y \texttt{MP} definen el elemento y sus propiedades; en PyMAPDL se usan sus métodos homónimos. Los comandos \texttt{D} y \texttt{F} corresponden a \texttt{mapdl.d} y \texttt{mapdl.f} para apoyos y cargas. En postproceso, \texttt{*GET} y \texttt{get\_value} recuperan desplazamiento, reacciones y tensiones, estas últimas previa selección por material.
 
 Para determinar el eje neutro y la rigidez equivalente a flexión de la sección compuesta se utilizan:
 \begin{equation}
@@ -50,13 +50,7 @@ Se evalúan $U_Y$ en $(2500,0)$, $S_{X,m}$ en $(2500,150)$ y $S_{X,c}$ en $(2500
 \begin{table}[htbp]
 \centering
 \caption{Convergencia y referencia analítica.}\label{tab:conv}
-\begin{tabular}{lrrrrr}\toprule
-Malla & Elementos & Nodos & $U_Y$ [mm] & $S_{X,m}$ [MPa] & $S_{X,c}$ [MPa] \\\midrule
-M1 & 320 & 369 & -3.9308 & 1.4639 & -4.4013 \\
-M2 & 1280 & 1377 & -3.9485 & 1.4655 & -4.4060 \\
-M3 & 5120 & 5313 & -3.9642 & 1.4659 & -4.4071 \\
-Analítica & -- & -- & -3.8297 & 1.4706 & -4.4118 \\\bottomrule
-\end{tabular}
+\input{tablas/convergencia}
 \end{table}
 \begin{figure}[htbp]
 \centering
@@ -67,22 +61,17 @@ Analítica & -- & -- & -3.8297 & 1.4706 & -4.4118 \\\bottomrule
 El error de equilibrio se define como
 $e_R=|R_{Ay}+R_{By}-qL|/(qL)\times100$ y la
 variación de malla como $e_{23}=|X_{M3}-X_{M2}|/|X_{M3}|\times100$.
-La resultante nodal es $-40000$ N y las reacciones son próximas a 20000 N por apoyo, con error de equilibrio inferior a $10^{-6}$\,\% (límite: 0.1\,\%). Entre M2 y M3 las variaciones son 0.3939\,\% en $U_Y$ (límite: 2\,\%), 0.0268\,\% en madera y 0.0264\,\% en hormigón (límites: 5\,\%). Se elige M2: cumple los criterios utilizando 75\,\% menos elementos que M3.
+La resultante nodal es $-40000$ N y las reacciones son próximas a 20000 N por apoyo, con error de equilibrio inferior a $10^{-6}$\,\% (límite: 0.1\,\%). El Cuadro~\ref{tab:conv} muestra que M2 cumple los tres límites con 75\,\% menos elementos que M3.
 \end{minipage}\par
 
-Respecto de Euler--Bernoulli, M2 difiere un 3.10\,\% en flecha, 0.35\,\% en $S_{X,m}$ y 0.13\,\% en $S_{X,c}$. La referencia simplifica la deformación por corte; por ello, esta comparación es independiente de los umbrales de convergencia. El APDL base y PyMAPDL con M1 coinciden en las cinco magnitudes extraídas; el caso P22 reproduce M2. Se aprobaron 27 pruebas unitarias y 53 verificaciones, sin rechazos (60 registros informativos).
+Respecto de Euler--Bernoulli, M2 difiere un 3.10\,\% en flecha, 0.35\,\% en $S_{X,m}$ y 0.13\,\% en $S_{X,c}$. En M3 la diferencia en flecha alcanza 3.51\,\%. Para investigar su origen se propone comparar con una teoría de viga que incluya corte y variar por separado la representación de los apoyos. En M1, las cinco diferencias APDL--PyMAPDL fueron 0\,\% (tolerancia: 0.1\,\%). El caso P22 reproduce M2. Los valores por ejecución provienen de los \texttt{resultados.csv}; los criterios y resultados se encuentran en \texttt{salidas/verificacion.csv}.
 
 \subsection{Estudio paramétrico}
 Se resolvieron nueve combinaciones de $q=\{6.4,8.0,9.6\}$ N/mm y $E_c=\{24000,30000,36000\}$ MPa con M2. El Cuadro~\ref{tab:param} presenta las flechas y la Figura~\ref{fig:sens} también muestra las tensiones.
 \begin{table}[htbp]
 \centering
 \caption{Desplazamiento central $U_Y$ [mm] en los nueve casos.}\label{tab:param}
-\begin{tabular}{lrrr}\toprule
- $q$ [N/mm] & $E_c=24000$ MPa & $E_c=30000$ MPa & $E_c=36000$ MPa \\\midrule
-6.4 & -3.4416 & -3.1588 & -2.9577 \\
-8.0 & -4.3020 & -3.9485 & -3.6971 \\
-9.6 & -5.1624 & -4.7383 & -4.4365 \\\bottomrule
-\end{tabular}
+\input{tablas/sensibilidad}
 \end{table}
 \begin{figure}[htbp]
 \centering
